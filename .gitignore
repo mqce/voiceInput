@@ -1,0 +1,38 @@
+# 機密・環境依存設定（本番用は config.yaml をローカルで用意）
+config.yaml
+
+# ビルド成果物
+build/
+build-vs/
+out/
+cmake-build-*/
+*.user
+*.suo
+.vs/
+x64/
+Debug/
+Release/
+
+# バイナリモデル（ダウンロードして配置するため追跡しない）
+models/*.bin
+models/*.gguf
+
+# エディタ・履歴
+.history/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ログ・一時ファイル
+*.log
+*.tmp
+*.temp
+*.bak
+
+# vcpkg（SETUP に従い手動で clone するため追跡しない）
+tools/vcpkg/

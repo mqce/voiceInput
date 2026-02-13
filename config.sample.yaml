@@ -1,0 +1,40 @@
+# voiceInput 設定サンプル
+# 使い方: このファイルを config.yaml にコピーし、api_key 等を設定してください。
+#         config.yaml は .gitignore によりリポジトリに含めません。
+
+api_settings:
+  provider: google
+  # Google AI Studio 等で取得した API キーを設定
+  api_key: YOUR_API_KEY_HERE
+  model: gemini-1.5-flash
+
+# Hotkey examples:
+# - Single key: VK_F1, VK_F2, VK_SPACE, VK_RETURN, VK_TAB, VK_ESCAPE
+# - Combo: CTRL+WIN, CTRL+SHIFT+VK_F1, ALT+VK_SPACE
+hotkey: CTRL+ALT+VK_SPACE
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  preroll_ms: 300
+
+stt:
+  # 使用する Whisper モデル（models/ に .bin を配置すること）
+  # model_path: ./models/ggml-kotoba-whisper-v1.0.bin
+  model_path: ./models/ggml-kotoba-whisper-v2.0-q5_0.bin
+  # model_path: ./models/ggml-small.bin
+  use_gpu: true
+  decode_mode: greedy
+  beam_size: 5
+  language: ja
+  streaming_enabled: true
+  chunk_ms: 2000
+  overlap_ms: 500
+  min_chunk_ms: 500
+  context_chars: 50
+
+prompts:
+  default: フィラーを削除し、句読点を補完して、自然な日本語に修正してください。
+  slack.exe: 同僚へのチャット向けに、自然で少しカジュアルな文章に整形してください。
+  outlook.exe: 社外向けメールとして、丁寧で簡潔な敬語に整形してください。
+  code.exe: 開発メモとして、箇条書きまたはコメント向けの文章に整形してください。
